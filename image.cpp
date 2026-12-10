@@ -254,10 +254,14 @@ Image adjustContrast(const Image& input, float factor) {
     int channels = input.getChannels();
     Image output(width, height, channels);
     
-    // TODO: Implement this function
-    // For each pixel and each channel:
-    //   new_value = factor * (input(y, x, c) - 128) + 128
-    //   output(y, x, c) = max(0, min(255, new_value))
+    for (int y = 0; y < height; y++) {
+        for (int x = 0; x < width; x++) {
+            for (int c = 0; c < channels; c++) {
+                float newVal = factor * (input(y, x, c) - 128) + 128;
+                output(y, x, c) = max(0, min(255, (int)newVal));
+            }
+        }
+    }
     
     return output;
 }
@@ -273,6 +277,7 @@ Image adjustContrast(const Image& input, float factor) {
  *        - Set the output pixel to this average value
  * 3. Return the blurred image
  */
+
 Image applyBlur(const Image &input)
 {
     int height = input.getHeight();
@@ -319,9 +324,13 @@ Image rotate90(const Image& input) {
     int channels = input.getChannels();
     Image output(height, width, channels); // Width and height are swapped
     
-    // TODO: Implement this function
-    // For each pixel and each channel:
-    //   output(x, height-1-y, c) = input(y, x, c)
+    for (int y = 0; y < height; y++) {
+        for (int x = 0; x < width; x++) {
+            for (int c = 0; c < channels; c++) {
+                output(x, height - 1 - y, c) = input(y, x, c);
+            }
+        }
+    }
     
     return output;
 }
